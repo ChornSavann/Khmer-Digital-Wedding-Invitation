@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Allow Tailwind CDN, Google Fonts, Font Awesome, Maps, and inline scripts/styles -->
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://*; frame-src 'self' https://www.google.com https://calendar.google.com;">
     <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ | ចន សាវ៉ាន់ &amp; ឡេត លីហ័រ</title>
     <!-- Inline Royal Gold Favicon (Fixes favicon.ico 404 error) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235B1B29' stroke='%23D4AF37' stroke-width='4'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='22' font-weight='bold' fill='%23E9CE7D'%3ES%26L%3C/text%3E%3C/svg%3E">
@@ -306,14 +308,15 @@
         <!-- =============================================================
              2. HERO PHOTO SLIDESHOW (KEN BURNS EFFECT)
              ============================================================= -->
-        <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-burgundy-900 text-ivory-100">
+        <section id="home" class="relative min-h-screen flex flex-col items-center justify-end pb-24 pt-28 overflow-hidden bg-burgundy-900 text-ivory-100">
             <div id="hero-slideshow" class="absolute inset-0">
-                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85');"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=85');"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1800&q=85');"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1800&q=85');"></div>
+                <div class="hero-slide active" style="background-image: url('./images/10.jpg'), url('1.jpg'), url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1800&q=85'); background-position: center 15%;"></div>
+                <div class="hero-slide" style="background-image: url('./images/2.jpg'), url('2.jpg'), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85'); background-position: center 15%;"></div>
+                <div class="hero-slide" style="background-image: url('./images/3.jpg'), url('3.jpg'), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=85'); background-position: center 15%;"></div>
+                <div class="hero-slide" style="background-image: url('./images/4.jpg'), url('1.jpg'), url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1800&q=85'); background-position: center 15%;"></div>
             </div>
-            <div class="absolute inset-0 bg-gradient-to-b from-burgundy-900/70 via-burgundy-900/45 to-burgundy-900/90"></div>
+            <!-- Gradient overlay: clear top for faces, deep burgundy bottom for readable text -->
+            <div class="absolute inset-0 bg-gradient-to-b from-burgundy-900/25 via-burgundy-900/35 to-burgundy-900/95"></div>
 
             <!-- Ornate Gold Corners -->
             <svg class="kbach-corner top-5 left-5 text-gold-400/90 hidden sm:block" viewBox="0 0 40 40" fill="none">
@@ -337,31 +340,31 @@
                 <circle cx="10" cy="10" r="2.5" fill="currentColor"/>
             </svg>
 
-            <div class="relative z-10 text-center px-5 max-w-2xl mx-auto">
-                <p class="font-display tracking-[0.35em] uppercase text-xs sm:text-sm text-gold-200 mb-3" data-i18n="saveTheDate">Save The Date</p>
-                <h2 class="font-moul-lh text-lg sm:text-2xl text-gold-300 mb-4 drop-shadow-md" data-i18n="weddingTitle">សិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
+            <div class="relative z-10 text-center px-5 max-w-2xl mx-auto mt-auto">
+                <p class="font-display tracking-[0.35em] uppercase text-xs sm:text-sm text-gold-200 mb-2 drop-shadow" data-i18n="saveTheDate">Save The Date</p>
+                <h2 class="font-moul-lh text-base sm:text-2xl text-gold-300 mb-3 drop-shadow-md" data-i18n="weddingTitle">សិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
 
-                <h1 class="font-moul-lh text-3xl sm:text-5xl text-white drop-shadow-lg mb-1" data-i18n="groomName">ចន សាវ៉ាន់</h1>
-                <p class="font-script text-gold-400 text-4xl sm:text-5xl my-1">&amp;</p>
-                <h1 class="font-moul-lh text-3xl sm:text-5xl text-white drop-shadow-lg mb-6" data-i18n="brideName">ឡេត លីហ័រ</h1>
+                <h1 class="font-moul-lh text-2xl sm:text-5xl text-white drop-shadow-lg mb-0.5" data-i18n="groomName">ចន សាវ៉ាន់</h1>
+                <p class="font-script text-gold-400 text-3xl sm:text-5xl my-0.5 drop-shadow">&amp;</p>
+                <h1 class="font-moul-lh text-2xl sm:text-5xl text-white drop-shadow-lg mb-5" data-i18n="brideName">ឡេត លីហ័រ</h1>
 
-                <div class="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-burgundy-900/65 border border-gold-400/50 backdrop-blur-md mb-8">
-                    <i class="fa-regular fa-calendar-check text-gold-400"></i>
+                <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-burgundy-900/75 border border-gold-400/50 backdrop-blur-md mb-6">
+                    <i class="fa-regular fa-calendar-check text-gold-400 text-xs sm:text-sm"></i>
                     <span class="text-xs sm:text-sm font-semibold text-gold-100" data-i18n="weddingDateHero">ថ្ងៃអាទិត្យ ទី២១ ខែកុម្ភៈ ឆ្នាំ២០២៧</span>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                    <a href="#rsvp" class="btn-gold px-7 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <a href="#rsvp" class="btn-gold px-6 py-2.5 sm:px-7 sm:py-3 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
                         <i class="fa-regular fa-envelope"></i>
                         <span data-i18n="rsvpNowBtn">បញ្ជាក់ការចូលរួម (RSVP)</span>
                     </a>
-                    <button id="hero-calendar-btn" class="px-7 py-3 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-gold-300/60 backdrop-blur-md inline-flex items-center gap-2 transition cursor-pointer">
+                    <button id="hero-calendar-btn" class="px-6 py-2.5 sm:px-7 sm:py-3 rounded-full text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-gold-300/60 backdrop-blur-md inline-flex items-center gap-2 transition cursor-pointer">
                         <i class="fa-regular fa-calendar-plus text-gold-300"></i>
                         <span data-i18n="addCalendar">កត់ត្រាក្នុងប្រតិទិន</span>
                     </button>
                 </div>
 
-                <div class="flex items-center justify-center gap-2 mt-10" id="hero-dots">
+                <div class="flex items-center justify-center gap-2 mt-7" id="hero-dots">
                     <span class="w-6 h-1.5 rounded-full bg-gold-400 transition-all"></span>
                     <span class="w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></span>
                     <span class="w-1.5 h-1.5 rounded-full bg-white/40 transition-all"></span>
@@ -549,7 +552,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
                     <div class="luxury-card rounded-3xl p-4 flex flex-col items-center text-center group cursor-pointer showcase-trigger" data-photo-key="angkorSunrise">
                         <div class="relative w-full aspect-[3/4] arch-frame overflow-hidden border-4 border-gold-400/70 shadow-lg mb-3 bg-burgundy-900">
-                            <img id="sc-angkor-sunrise" src="images/angkor-sunrise.jpg" alt="Angkor Wat Sunrise Traditional" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <img id="sc-angkor-sunrise" src="/images/1.jpg" alt="Traditional Khmer 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                             <span class="absolute top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-burgundy-900/80 text-gold-200 text-[10px] font-semibold backdrop-blur-sm whitespace-nowrap border border-gold-400/40">
                                 <i class="fa-solid fa-sun text-gold-400 mr-1"></i> Angkor Sunrise
                             </span>
@@ -561,7 +564,7 @@
                     <div class="flex flex-col items-center text-center group cursor-pointer showcase-trigger" data-photo-key="studioKhmer">
                         <div class="gold-double-frame w-full flex-1 flex flex-col">
                             <div class="gold-double-frame-inner relative w-full aspect-[3/4] bg-burgundy-900 flex-1">
-                                <img id="sc-studio-khmer" src="images/couple-studio.jpg" alt="Studio Traditional Khmer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <img id="sc-studio-khmer" src="/images/2.jpg" alt="Studio Traditional Khmer 2" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
                                 <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-burgundy-900/90 to-transparent text-white text-center">
                                     <p class="font-script text-gold-300 text-xl leading-none">Savann &amp; Lihor</p>
                                     <p class="text-[10px] text-ivory-200/90 mt-1">Studio Royal Gold &amp; Ivory</p>
@@ -574,7 +577,7 @@
 
                     <div class="luxury-card rounded-3xl overflow-hidden flex flex-col group cursor-pointer showcase-trigger" data-photo-key="angkorModern">
                         <div class="relative aspect-[3/4] bg-burgundy-900 overflow-hidden">
-                            <img id="sc-angkor-modern" src="images/angkor-modern.jpg" alt="Angkor Wat Modern" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <img id="sc-angkor-modern" src="/images/3.jpg" alt="Traditional Khmer 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                             <div class="absolute top-3 left-3 text-white drop-shadow">
                                 <p class="font-display text-2xl font-bold tracking-widest leading-none">VOGUE</p>
                                 <p class="text-[9px] tracking-[0.25em] uppercase text-gold-200">KHMER EDITION • 2027</p>
@@ -589,7 +592,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-center">
                     <div class="lg:col-span-3 relative rounded-3xl overflow-hidden shadow-xl border border-gold-400/50 group cursor-pointer showcase-trigger aspect-[16/9]" data-photo-key="gardenSunset">
-                        <img id="sc-garden-sunset" src="images/garden-sunset.jpg" alt="Garden Sunset Pre-Wedding" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                        <img id="sc-garden-sunset" src="/images/1.jpg" alt="Garden Sunset Pre-Wedding" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-burgundy-900/85 via-burgundy-900/15 to-transparent flex flex-col justify-between p-5 sm:p-6">
                             <div class="flex justify-between items-start">
                                 <span class="px-3 py-1 rounded-full bg-burgundy-900/75 text-gold-200 text-[11px] font-semibold backdrop-blur-sm border border-gold-400/40">
@@ -608,19 +611,19 @@
                         <div class="relative w-full max-w-xs h-72 sm:h-80">
                             <div class="polaroid-card w-44 sm:w-48 absolute left-0 top-6 -rotate-6 rounded-sm cursor-pointer showcase-trigger" data-photo-key="angkorSunrise">
                                 <div class="aspect-square overflow-hidden bg-gray-100">
-                                    <img id="pol-1" src="images/angkor-sunrise.jpg" alt="Siem Reap Angkor Wat" class="w-full h-full object-cover">
+                                    <img id="pol-1" src="/images/1.jpg" alt="Siem Reap Angkor Wat" class="w-full h-full object-cover">
                                 </div>
                                 <p class="font-script text-burgundy-900 text-center text-base mt-2 leading-none">Siem Reap • Angkor Wat</p>
                             </div>
                             <div class="polaroid-card w-44 sm:w-48 absolute right-0 top-0 rotate-6 rounded-sm cursor-pointer showcase-trigger" data-photo-key="studioKhmer">
                                 <div class="aspect-square overflow-hidden bg-gray-100">
-                                    <img id="pol-2" src="images/couple-studio.jpg" alt="Studio Royal Gold" class="w-full h-full object-cover">
+                                    <img id="pol-2" src="/images/2.jpg" alt="Studio Royal Gold" class="w-full h-full object-cover object-top">
                                 </div>
                                 <p class="font-script text-burgundy-900 text-center text-base mt-2 leading-none">Studio Royal Gold</p>
                             </div>
                             <div class="polaroid-card w-44 sm:w-48 absolute left-1/2 -translate-x-1/2 bottom-0 -rotate-1 rounded-sm cursor-pointer showcase-trigger z-10" data-photo-key="gardenSunset">
                                 <div class="aspect-square overflow-hidden bg-gray-100">
-                                    <img id="pol-3" src="images/garden-sunset.jpg" alt="Golden Hour Garden" class="w-full h-full object-cover">
+                                    <img id="pol-3" src="/images/3.jpg" alt="Golden Hour Garden" class="w-full h-full object-cover">
                                 </div>
                                 <p class="font-script text-burgundy-900 text-center text-base mt-2 leading-none">Golden Hour Garden</p>
                             </div>
@@ -1012,10 +1015,10 @@
         // (ចំណាំ៖ favicon.ico ត្រូវបានដោះស្រាយដោយ inline SVG favicon ខាងលើរួចហើយ!)
         // =================================================================
         const COUPLE_PHOTOS = {
-            studioKhmer: 'images/couple-studio.jpg',
-            angkorSunrise: 'images/angkor-sunrise.jpg',
-            angkorModern: 'images/angkor-modern.jpg',
-            gardenSunset: 'images/garden-sunset.jpg'
+            studioKhmer: './images/2.jpg',
+            angkorSunrise: './images/1.jpg',
+            angkorModern: './images/3.jpg',
+            gardenSunset: './images/4.jpg'
         };
 
         const COUPLE_FALLBACKS = {
@@ -1343,14 +1346,17 @@
             { key: 'studioKhmer', src: COUPLE_PHOTOS.studioKhmer, fallback: COUPLE_FALLBACKS.studioKhmer, cat: 'traditional', caption: 'ស្តូឌីយោ ប្រពៃណីខ្មែរ មាស & ស', captionEn: 'Studio Traditional Khmer Gold & Ivory', likes: 112 },
             { key: 'angkorModern', src: COUPLE_PHOTOS.angkorModern, fallback: COUPLE_FALLBACKS.angkorModern, cat: 'angkor', caption: 'ថែវប្រាសាទអង្គរវត្ត • Tuxedo & រ៉ូបកូនក្រមុំស', captionEn: 'Angkor Wat Gallery • Modern Tuxedo & Gown', likes: 88 },
             { key: 'gardenSunset', src: COUPLE_PHOTOS.gardenSunset, fallback: COUPLE_FALLBACKS.gardenSunset, cat: 'garden', caption: 'សួនផ្កា ពេលថ្ងៃលិច • ឈុតសូត្រក្រែមផ្កាឈូក', captionEn: 'Golden Hour Garden • Cream Pink Silk', likes: 76 },
-            { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Walk+Into+Forever', cat: 'modern', caption: 'Walk Into Forever', captionEn: 'Walk Into Forever', likes: 36 },
-            { src: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Wedding+Rings', cat: 'modern', caption: 'The Wedding Rings', captionEn: 'The Wedding Rings', likes: 62 },
-            { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Garden+Love', cat: 'garden', caption: 'Garden Romance', captionEn: 'Garden Romance', likes: 29 },
-            { src: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Golden+Hour', cat: 'garden', caption: 'Golden Hour Portrait', captionEn: 'Golden Hour Portrait', likes: 44 },
-            { src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Engagement+Ring', cat: 'modern', caption: 'The Engagement Ring', captionEn: 'The Engagement Ring', likes: 83 },
-            { src: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=80', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Floral+Arch', cat: 'traditional', caption: 'Floral Blessing Arch', captionEn: 'Floral Blessing Arch', likes: 41 },
-            { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Reception+Decor', cat: 'traditional', caption: 'Reception Table Decor', captionEn: 'Reception Table Decor', likes: 38 },
-            { src: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=80', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Sunset+Together', cat: 'angkor', caption: 'Chasing Sunsets Together', captionEn: 'Chasing Sunsets Together', likes: 67 }
+            { src: './images/5.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+5', cat: 'modern', caption: 'អនុស្សាវរីយ៍ផ្អែមល្ហែម ៥', captionEn: 'Sweet Memories 5', likes: 56 },
+            { src: './images/6.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+6', cat: 'traditional', caption: 'ប្រពៃណីខ្មែរ ៦', captionEn: 'Khmer Traditional 6', likes: 62 },
+            { src: './images/7.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+7', cat: 'garden', caption: 'សួនផ្កា ៧', captionEn: 'Garden Romance 7', likes: 49 },
+            { src: './images/8.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+8', cat: 'angkor', caption: 'អង្គរវត្ត ៨', captionEn: 'Angkor Wat 8', likes: 64 },
+            { src: './images/10.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+10', cat: 'modern', caption: 'ឈុតទំនើប ១០', captionEn: 'Modern Look 10', likes: 83 },
+            { src: './images/11.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+11', cat: 'traditional', caption: 'ប្រពៃណីខ្មែរ ១១', captionEn: 'Khmer Traditional 11', likes: 51 },
+            { src: './images/12.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+12', cat: 'garden', caption: 'សួនផ្កា ១២', captionEn: 'Garden Portrait 12', likes: 48 },
+            { src: './images/13.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+13', cat: 'angkor', caption: 'អង្គរវត្ត ១៣', captionEn: 'Angkor Sunset 13', likes: 67 },
+            { src: './images/14.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+14', cat: 'modern', caption: 'ឈុតទំនើប ១៤', captionEn: 'Modern Elegance 14', likes: 71 },
+            { src: './images/15.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+15', cat: 'traditional', caption: 'ប្រពៃណីខ្មែរ ១៥', captionEn: 'Royal Heritage 15', likes: 59 },
+            { src: './images/16.jpg', fallback: 'https://placehold.co/600x800/5B1B29/D4AF37?text=Photo+16', cat: 'garden', caption: 'សួនផ្កា ១៦', captionEn: 'Forever Garden 16', likes: 74 }
         ];
 
         galleryPhotos.forEach((p, idx) => {
